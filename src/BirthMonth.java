@@ -9,10 +9,10 @@ public class BirthMonth {
         int birthMonth = 0;
         String trash = ""; // To display invalid input
 
-        // Ask the user to enter their birth month
+        // Prompt the user to enter their birth month
         System.out.print("Enter your birth month (1 - 12): ");
 
-        // Check if the input is an integer
+        // Verify if the input is an integer
         if (in.hasNextInt()) {
             birthMonth = in.nextInt();
             in.nextLine();
