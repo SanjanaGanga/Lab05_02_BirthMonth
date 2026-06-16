@@ -1,13 +1,33 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+import java.util.Scanner;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+public class BirthMonth {
+    public static void main(String[] args) {
+        //Scanner to read from the console
+        Scanner in = new Scanner(System.in);
+
+        // Declare variables
+        int birthMonth = 0;
+        String trash = ""; // To display invalid input
+
+        // Ask the user to enter their birth month
+        System.out.print("Enter your birth month (1 - 12): ");
+
+        // Check if the input is an integer
+        if (in.hasNextInt()) {
+            birthMonth = in.nextInt();
+            in.nextLine();
+
+            //Check is user entered a valid birth month
+            if (birthMonth >= 1 && birthMonth <= 12) {
+                System.out.println("Your birth month is: " + birthMonth);
+            } else {
+                System.out.println("You entered an incorrect month value: " + birthMonth);
+            }
+        } else {
+            // Not an integer
+            trash = in.nextLine();
+            System.out.println("Error: '" + trash + "' is not a valid integer.");
+            System.out.println("Run the program again and enter a valid number");
+        }
+    }
 }
